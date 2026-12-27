@@ -10,16 +10,16 @@
 
 **运行位置已确认：** 当前机器负责开发和验证；用户在另一台 Linux＋NVIDIA 个人电脑上克隆代码、安装运行依赖与独立权重包，再在该电脑的浏览器上传音频、推理、预览和下载。仓库不包含权重、训练数据或当前机器的运行产物；开发机的 `localhost:7862` 是已验证的开发入口，不是另一台电脑的部署结果。
 
-个人 PC 的入口见 [Linux 运行说明](docs/linux_runtime.md)和[模型包导入](docs/model_bundles.md)。先取得 `develop`，按运行说明安装 Python／PyTorch／媒体依赖，并将单独转移的 ZIP 放入被 Git 忽略的 `out/runtime-models/`；按固定 SHA 校验后安装到 `checkpoints/timing_v1`。当前没有公开权重下载地址，克隆代码不会自动带上模型。安装完成后，在仓库根目录和运行环境中执行：
+个人 PC 的入口见 [Linux 运行说明](docs/linux_runtime.md)和[模型包导入](docs/model_bundles.md)。先取得 `develop`，按运行说明安装 Python／PyTorch／媒体依赖，并将单独转移的 ZIP 放入被 Git 忽略的 `out/runtime-models/`；按固定 SHA 校验后安装到 `checkpoints/timing_v1`。当前没有公开权重下载地址，克隆代码不会自动带上模型。针对用户当前 PC 的可用内存，更新 `develop` 并停止旧服务后，在仓库根目录和原运行环境中显式保留 4 GiB RAM：
 
 ```bash
-python -m script.run_product --check
-python -m script.run_product
+python -m script.run_product --check --min-available-ram-gib 4
+python -m script.run_product --min-available-ram-gib 4
 ```
 
-预检通过后，在**这台个人 PC 的浏览器**打开 `http://127.0.0.1:7860`。默认使用 CUDA，可显式选择 `--device cuda:0`；端口占用时可用 `--port` 指定空闲端口。运行时保留 8 GiB 可用磁盘／RAM 余量，这不是整机只需 8 GiB 的硬件承诺。下载 ZIP 后再传到手机／平板的 Phira 本地导入。
+预检通过后，在**这台个人 PC 的浏览器**打开 `http://127.0.0.1:7860`。默认使用 CUDA，可显式选择 `--device cuda:0`；端口占用时可用 `--port` 指定空闲端口。不传 RAM 参数时仍保留默认 8 GiB；本例显式选 4 GiB，磁盘余量 8 GiB、进程 RSS 上限 4 GiB 和显存预算不变。下载 ZIP 后再传到手机／平板的 Phira 本地导入。
 
-运行入口 `c948ca6` 已在开发机的独立 Git clone 中通过真实权重导入、预检与浏览器整曲生成／播放／下载，未依赖数据集或权重软链接；它复用了现有 Python 依赖环境。全新依赖安装、用户另一台 PC 的实际运行，以及 Phira 手机／平板试玩仍未执行，详见[交付证据](docs/product_delivery.md)。
+运行入口 `c948ca6` 已在开发机的独立 Git clone 中通过真实权重导入、预检与浏览器整曲生成／播放／下载，未依赖数据集或权重软链接；它复用了现有 Python 依赖环境。用户的 RTX 4060 Laptop 8 GiB PC 随后已通过 CUDA 预检，但生成日志显示可用 RAM 7.893 GiB，低于默认 8 GiB 保留门槛而失败；这条失败记录不是 CUDA OOM。`6007f84` 已修正 RAM 配置全链路传递，98 项独立专项通过；修复后该 PC 整曲成功与 Phira 触屏仍待实测，详见[交付证据](docs/product_delivery.md)。
 
 ## 1. 产品开发规范
 

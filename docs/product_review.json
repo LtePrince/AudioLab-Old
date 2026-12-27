@@ -189,10 +189,17 @@
       "downloads": "4K SHA256=3da8ce26c5a6029259b10325741bbcc5f7cec2d472136642f3c7619f092b9f78/1602706B；free-x=af50da8250f282dce19cf46c76773c5421fb26287d10f87d4a7e33f7d52a67a0/1612857B。",
       "integration": "develop502bb12由主会话完整回归396 passed/9 warnings/46.32s。",
       "limits": "当前机本地clone和已有依赖的工程验证；没有新pip安装或另一台PC操作。单首重复使用的开发样例不构成质量、速度泛化或Phira真机通过，PH4仍未执行。"
+    },
+    {
+      "id": "C18",
+      "result": "passed_0bc12a0_resource_error_ui_scope",
+      "scope": "具体资源错误与失败历史查看；真实Firefox重放，非实际低内存压力或另机生成",
+      "evidence": "设计agent只读复核固定0bc12a0的app.html并读取主会话out/browser_review/resource-errors-v1.json：真实用户RAM错误显示系统内存与约7.89GiB，原始错误/任务ID保留，刷新后可从失败历史重新查看；磁盘、布局GPU估算、CUDA OOM、RSS、RAM工作集、未知资源错误和tempo提示分别重放，全部通过。原文用textContent展示，脚本不执行；清空错误隐藏details，390px无横向溢出。",
+      "limits": "9.0秒浏览器重放使用mock local job API，没有挤占真实RAM、运行GPU模型或证明用户PC修复后可成谱；未新增文案镜像单测。"
     }
   ],
   "remaining": [
-    "LR0–LR4开发机独立clone工程已通过；个人PC仍需按运行说明安装依赖、单独取得并导入三权重包、实际预检/生成。全新依赖安装与另一台PC实测未执行。",
+    "LR0–LR4开发机独立clone工程已通过；用户个人PC已通过CUDA预检，首轮生成因可用RAM7.893GiB低于默认8被拒绝。产品RAM门槛传播修复进行中，修复后个人PC整曲结果待反馈。",
     "PH1–PH3包装/源码时钟/管线失败/真实浏览器下载工程已通过；不扩大审计。下一步PH4实际设备导入校准包与两种整谱，记录同步和操作反馈。",
     "PH4: 将完整包传到手机/平板，记录实际Phira版本、设备与时差设置，真实导入、完整播放、Hold/Drag/Flick及多指操作；源码与Canvas不替代真机。",
     "K2/F2: 声学/音乐对应、键型持续、位置和真实手感仍待改善；Hold无配额，多指保留；R1未自动更改产品默认。",
@@ -248,8 +255,25 @@
     "clean_clone_browser": "out/browser_review/linux-runtime-clone-v1.json",
     "clean_clone_environment": "current development machine; local Git clone and regular installed weights, existing Python dependencies reused",
     "integration": "develop502bb12; 396 passed by root",
-    "personal_pc_execution": "not_executed",
-    "fresh_dependency_installation": "not_executed",
+    "personal_pc_execution": "user-reported CUDA preflight passed; generation rejected because available RAM 7.893 GiB was below default 8 GiB",
+    "fresh_dependency_installation": "user environment runs CUDA preflight; its installation process has not been independently reviewed",
     "weight_transfer": "separate bundle required; no weights in Git and no invented public URL"
+  },
+  "runtime_ram_configuration_review": {
+    "status": "implementation_in_progress",
+    "source": "user's actual PC log reviewed by root; not a new local GPU experiment",
+    "device": "NVIDIA RTX 4060 Laptop, 8 GiB VRAM",
+    "observed_failure": {
+      "kind": "insufficient available system RAM reserve",
+      "ram_available_gib": 7.893,
+      "default_min_available_ram_gib": 8,
+      "disk_free_gib_approx": 117,
+      "rss_gib_approx": 1.278,
+      "cuda_preflight": "passed",
+      "cuda_oom_evidence": false
+    },
+    "contract": "product-only min-available-ram-gib propagated through launcher/preflight/server/worker/package creation and readback; default8, finite>=1; recommended retry for this PC is4, not a claim that1 is validated",
+    "preserved": "global training defaults; disk reserve8/RSS limit4/CUDA allocator fraction0.65; model/sampling/Hold policies",
+    "personal_pc_after_fix": "not_executed_or_reported"
   }
 }
